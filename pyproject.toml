@@ -1,0 +1,6 @@
+[project]
+name = "repo-ready"
+version = "1.0.0"
+description = "Read-only onboarding health checks for public GitHub repositories"
+requires-python = ">=3.11"
+dependencies = []

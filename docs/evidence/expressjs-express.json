@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "ruleVersion": "2026.11.27.1",
+  "repository": {
+    "fullName": "expressjs/express",
+    "url": "https://github.com/expressjs/express",
+    "owner": "expressjs",
+    "name": "express",
+    "branch": "master",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "description": "Fast, unopinionated, minimalist web framework for node.",
+    "source": "github"
+  },
+  "generatedAt": "2026-11-27T03:20:31.749950+00:00",
+  "score": 74,
+  "status": "needs_work",
+  "categories": [
+    {
+      "id": "documentation",
+      "label": "文档与启动",
+      "score": 24,
+      "max": 30,
+      "deducted": 6,
+      "deductions": [
+        {
+          "findingId": "5a82febeecfd",
+          "rule": "launch.missing",
+          "points": 6
+        }
+      ],
+      "findings": 1
+    },
+    {
+      "id": "dependencies",
+      "label": "依赖完整性",
+      "score": 18,
+      "max": 20,
+      "deducted": 2,
+      "deductions": [
+        {
+          "findingId": "119d1d364ae3",
+          "rule": "dependency.lock",
+          "points": 2
+        }
+      ],
+      "findings": 1
+    },
+    {
+      "id": "portability",
+      "label": "跨平台兼容",
+      "score": 2,
+      "max": 20,
+      "deducted": 18,
+      "deductions": [
+        {
+          "findingId": "5e6ddf7bee06",
+          "rule": "path.absolute",
+          "points": 6
+        },
+        {
+          "findingId": "f13267cae14d",
+          "rule": "path.absolute",
+          "points": 6
+        },
+        {
+          "findingId": "ae06b17d0d40",
+          "rule": "path.absolute",
+          "points": 6
+        }
+      ],
+      "findings": 4
+    },
+    {
+      "id": "security",
+      "label": "敏感信息",
+      "score": 30,
+      "max": 30,
+      "deducted": 0,
+      "deductions": [],
+      "findings": 0
+    }
+  ],
+  "checks": [
+    {
+      "id": "readme.exists",
+      "category": "documentation",
+      "title": "根目录 README",
+      "passed": true,
+      "detail": "Readme.md"
+    },
+    {
+      "id": "readme.install",
+      "category": "documentation",
+      "title": "依赖安装说明",
+      "passed": true,
+      "detail": "按关键词检查，需结合项目类型复核"
+    },
+    {
+      "id": "readme.start",
+      "category": "documentation",
+      "title": "启动说明",
+      "passed": true,
+      "detail": "按关键词检查，不代表启动已验证"
+    },
+    {
+      "id": "dependencies.manifest",
+      "category": "dependencies",
+      "title": "依赖声明",
+      "passed": true,
+      "detail": "package.json"
+    },
+    {
+      "id": "launch.entry",
+      "category": "documentation",
+      "title": "候选启动入口",
+      "passed": false,
+      "detail": "未识别到常见启动入口"
+    }
+  ],
+  "findings": [
+    {
+      "id": "5a82febeecfd",
+      "rule": "launch.missing",
+      "category": "documentation",
+      "severity": "medium",
+      "title": "未识别到常见启动入口",
+      "path": null,
+      "line": null,
+      "evidence": "",
+      "advice": "声明启动命令或入口；库项目可提供最小使用示例。此项可能不适用于纯文档仓库。",
+      "linkable": false
+    },
+    {
+      "id": "5e6ddf7bee06",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "examples/vhost/index.js",
+      "line": 12,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "f13267cae14d",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "test/res.json.js",
+      "line": 124,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "ae06b17d0d40",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "test/res.jsonp.js",
+      "line": 327,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "faf9455669f6",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "low",
+      "title": "发现硬编码绝对路径",
+      "path": "Readme.md",
+      "line": 102,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "119d1d364ae3",
+      "rule": "dependency.lock",
+      "category": "dependencies",
+      "severity": "low",
+      "title": "Node.js 项目未发现锁文件",
+      "path": "package.json",
+      "line": null,
+      "evidence": "",
+      "advice": "提交与包管理器一致的锁文件，提升依赖复现性。",
+      "linkable": true
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "totalFiles": 216,
+    "scannedFiles": 216,
+    "excludedFiles": 0,
+    "skipped": [],
+    "scannedBytes": 726782
+  },
+  "manifests": [
+    "package.json"
+  ],
+  "launchers": [],
+  "ecosystems": [
+    "Node.js"
+  ],
+  "limits": [
+    "仅检查指定 commit 的当前文件，不扫描 Git 历史",
+    "静态启发式检查，不执行代码、不验证密钥有效性",
+    "就绪分数不是安全认证；未命中不等于没有风险"
+  ],
+  "reportId": "20ba96167b630eff2a12cd04",
+  "fromCache": false,
+  "checkedAt": "2026-11-27T03:20:30.618068+00:00"
+}

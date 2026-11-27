@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "ruleVersion": "2026.11.27.1",
+  "repository": {
+    "fullName": "pallets/click",
+    "url": "https://github.com/pallets/click",
+    "owner": "pallets",
+    "name": "click",
+    "branch": "main",
+    "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "description": "Python composable command line interface toolkit",
+    "source": "github"
+  },
+  "generatedAt": "2026-11-27T03:20:28.507601+00:00",
+  "score": 76,
+  "status": "needs_work",
+  "categories": [
+    {
+      "id": "documentation",
+      "label": "文档与启动",
+      "score": 24,
+      "max": 30,
+      "deducted": 6,
+      "deductions": [
+        {
+          "findingId": "c8b0e18b82b7",
+          "rule": "readme.install",
+          "points": 6
+        }
+      ],
+      "findings": 1
+    },
+    {
+      "id": "dependencies",
+      "label": "依赖完整性",
+      "score": 20,
+      "max": 20,
+      "deducted": 0,
+      "deductions": [],
+      "findings": 0
+    },
+    {
+      "id": "portability",
+      "label": "跨平台兼容",
+      "score": 2,
+      "max": 20,
+      "deducted": 18,
+      "deductions": [
+        {
+          "findingId": "fe55cc3c786a",
+          "rule": "path.absolute",
+          "points": 6
+        },
+        {
+          "findingId": "cb2d90402e74",
+          "rule": "path.absolute",
+          "points": 6
+        },
+        {
+          "findingId": "72059ba87891",
+          "rule": "path.absolute",
+          "points": 6
+        }
+      ],
+      "findings": 28
+    },
+    {
+      "id": "security",
+      "label": "敏感信息",
+      "score": 30,
+      "max": 30,
+      "deducted": 0,
+      "deductions": [],
+      "findings": 0
+    }
+  ],
+  "checks": [
+    {
+      "id": "readme.exists",
+      "category": "documentation",
+      "title": "根目录 README",
+      "passed": true,
+      "detail": "README.md"
+    },
+    {
+      "id": "readme.install",
+      "category": "documentation",
+      "title": "依赖安装说明",
+      "passed": false,
+      "detail": "按关键词检查，需结合项目类型复核"
+    },
+    {
+      "id": "readme.start",
+      "category": "documentation",
+      "title": "启动说明",
+      "passed": true,
+      "detail": "按关键词检查，不代表启动已验证"
+    },
+    {
+      "id": "dependencies.manifest",
+      "category": "dependencies",
+      "title": "依赖声明",
+      "passed": true,
+      "detail": "examples/aliases/pyproject.toml、examples/colors/pyproject.toml、examples/completion/pyproject.toml、examples/complex/pyproject.toml、examples/imagepipe/pyproject.toml、examples/inout/pyproject.toml、examples/naval/pyproject.toml、examples/repo/pyproject.toml"
+    },
+    {
+      "id": "launch.entry",
+      "category": "documentation",
+      "title": "候选启动入口",
+      "passed": true,
+      "detail": "examples/aliases/pyproject.toml、examples/colors/pyproject.toml、examples/completion/pyproject.toml、examples/complex/pyproject.toml、examples/imagepipe/pyproject.toml"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c8b0e18b82b7",
+      "rule": "readme.install",
+      "category": "documentation",
+      "severity": "medium",
+      "title": "README 缺少清晰的安装说明",
+      "path": "README.md",
+      "line": null,
+      "evidence": "",
+      "advice": "写明环境版本与可复制的安装步骤；无依赖项目应明确注明。",
+      "linkable": true
+    },
+    {
+      "id": "fe55cc3c786a",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "src/click/_termui_impl.py",
+      "line": 640,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "cb2d90402e74",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "src/click/utils.py",
+      "line": 484,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "72059ba87891",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "src/click/utils.py",
+      "line": 486,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "da0169cf459a",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_defaults.py",
+      "line": 287,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "6d63cecc8c11",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_defaults.py",
+      "line": 295,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "d6295ed4ccc1",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_defaults.py",
+      "line": 298,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "bc63a78f5db2",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 481,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "b87d394e1009",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 483,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "b525de667e0f",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 502,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "2de5b3e3abb1",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 504,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "f6fe4c1d5101",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 579,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "0b6cb2f942f0",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 580,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "eba6b2cac27b",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 635,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "b3d378f85007",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 636,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "1edd3a74e053",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 640,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "85c1c4499712",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 641,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "512d834e15d0",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 646,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "ffddfb472be6",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 647,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "e5a30fb1ec3c",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 651,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "7bcaae9cea88",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 653,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "3e8d5aeb6e97",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 654,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "b419dacd8d70",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 660,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "b20a05b91788",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "medium",
+      "title": "发现硬编码绝对路径",
+      "path": "tests/test_termui.py",
+      "line": 1176,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "98f78708ca1a",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "low",
+      "title": "发现硬编码绝对路径",
+      "path": "docs/faqs.md",
+      "line": 88,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "e869dcf9d194",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "low",
+      "title": "发现硬编码绝对路径",
+      "path": "docs/faqs.md",
+      "line": 251,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "b55884c05567",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "low",
+      "title": "发现硬编码绝对路径",
+      "path": "docs/faqs.md",
+      "line": 258,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "2286f299e5de",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "low",
+      "title": "发现硬编码绝对路径",
+      "path": "docs/faqs.md",
+      "line": 259,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    },
+    {
+      "id": "deceb7118b32",
+      "rule": "path.absolute",
+      "category": "portability",
+      "severity": "low",
+      "title": "发现硬编码绝对路径",
+      "path": "docs/utils.md",
+      "line": 232,
+      "evidence": "检测到绝对路径；不展示原始行以避免伴随敏感信息泄露",
+      "advice": "改为项目相对路径或环境配置；系统约定路径、文档示例需人工区分。",
+      "linkable": true
+    }
+  ],
+  "coverage": {
+    "complete": true,
+    "totalFiles": 179,
+    "scannedFiles": 177,
+    "excludedFiles": 0,
+    "skipped": [
+      {
+        "path": "examples/imagepipe/example01.jpg",
+        "reason": "非文本资源"
+      },
+      {
+        "path": "examples/imagepipe/example02.jpg",
+        "reason": "非文本资源"
+      }
+    ],
+    "scannedBytes": 1563153
+  },
+  "manifests": [
+    "examples/aliases/pyproject.toml",
+    "examples/colors/pyproject.toml",
+    "examples/completion/pyproject.toml",
+    "examples/complex/pyproject.toml",
+    "examples/imagepipe/pyproject.toml",
+    "examples/inout/pyproject.toml",
+    "examples/naval/pyproject.toml",
+    "examples/repo/pyproject.toml",
+    "examples/termui/pyproject.toml",
+    "examples/validation/pyproject.toml",
+    "pyproject.toml"
+  ],
+  "launchers": [
+    {
+      "path": "examples/aliases/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/colors/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/completion/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/complex/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/imagepipe/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/inout/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/naval/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/repo/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/termui/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    },
+    {
+      "path": "examples/validation/pyproject.toml",
+      "command": "已声明 Python 项目入口"
+    }
+  ],
+  "ecosystems": [
+    "Python"
+  ],
+  "limits": [
+    "仅检查指定 commit 的当前文件，不扫描 Git 历史",
+    "静态启发式检查，不执行代码、不验证密钥有效性",
+    "就绪分数不是安全认证；未命中不等于没有风险"
+  ],
+  "reportId": "60cca89623b87747e834ca95",
+  "fromCache": false,
+  "checkedAt": "2026-11-27T03:20:26.876295+00:00"
+}

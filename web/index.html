@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RepoReady · 仓库接入体检</title>
+  <link rel="icon" href="/icons/scan-line.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="RepoReady 首页"><span class="brand-icon"><img src="/icons/scan-line.svg" alt=""></span><span>RepoReady<small>仓库接入体检</small></span></a>
+    <div class="nav-label">工作空间</div>
+    <nav aria-label="报告导航">
+      <button class="nav-item active" data-category="all"><img src="/icons/layout-dashboard.svg" alt="">体检总览</button>
+      <button class="nav-item" data-category="documentation"><img src="/icons/book-open.svg" alt="">文档与启动</button>
+      <button class="nav-item" data-category="dependencies"><img src="/icons/package.svg" alt="">依赖完整性</button>
+      <button class="nav-item" data-category="portability"><img src="/icons/monitor.svg" alt="">跨平台兼容</button>
+      <button class="nav-item" data-category="security"><img src="/icons/shield-check.svg" alt="">敏感信息</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="local-dot"></span>本地只读分析<span class="version">v1.0</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>工作空间 <span class="slash">/</span> 仓库体检</span><span class="privacy"><img src="/icons/lock-keyhole.svg" alt="">不执行仓库代码</span></header>
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">REPOSITORY CHECKUP</p><h1>接入之前，先看清风险。</h1><p class="subtitle">公开仓库的文档、依赖、跨平台与敏感信息检查</p></div><button id="demo" class="button secondary"><img src="/icons/flask-conical.svg" alt="">查看样例</button></div>
+      <form id="scan-form" class="scan-form">
+        <label for="repository">GitHub 仓库地址</label>
+        <div class="input-row"><div class="url-input"><img src="/icons/git-branch.svg" alt=""><input id="repository" name="repository" type="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository" required aria-describedby="scan-state"></div><button id="scan" class="button primary" type="submit"><img src="/icons/scan-line.svg" alt=""><span>开始体检</span></button></div>
+        <div class="form-footer"><span id="scan-state" role="status" aria-live="polite">当前默认分支 · 只读快照 · 敏感值脱敏</span><span class="scope-note">GitHub Public</span></div>
+      </form>
+      <div id="error" class="error-banner" role="alert" hidden></div>
+      <section id="empty" class="empty-state"><img src="/icons/folder-git-2.svg" alt=""><h2>还没有体检报告</h2><p>输入仓库链接，或查看一份合成样例报告。</p><div class="empty-checks"><span>README 与入口</span><span>依赖声明</span><span>跨平台风险</span><span>疑似敏感信息</span></div></section>
+      <div id="report" hidden>
+        <section class="report-heading"><div><div class="report-name"><h2 id="repo-name"></h2><span id="source-badge" class="badge neutral"></span></div><div id="repo-meta" class="repo-meta"></div></div><div class="export-actions"><button id="export-md" class="button secondary" title="导出 Markdown 报告"><img src="/icons/download.svg" alt="">Markdown</button><button id="export-json" class="icon-button" title="导出 JSON 报告" aria-label="导出 JSON 报告"><img src="/icons/file-json.svg" alt=""></button></div></section>
+        <div id="coverage-warning" class="warning-banner" hidden></div>
+        <section class="summary-grid" aria-label="评分概览"><div class="score-panel"><div class="section-label">接入就绪度 <span id="readiness" class="badge"></span></div><div class="score-line"><span id="score">0</span><span class="score-max">/ 100</span></div><p id="score-summary"></p><div class="score-track" aria-hidden="true"><span id="score-fill"></span></div></div><div class="dimensions" id="dimensions"></div></section>
+        <section class="detail-layout">
+          <div class="risk-section"><div class="section-heading"><h2>主要风险 <span id="finding-count" class="count"></span></h2><span id="scan-count" class="muted"></span></div><div class="risk-toolbar"><div class="search-input"><img src="/icons/search.svg" alt=""><input id="search" type="search" placeholder="搜索风险或文件" aria-label="搜索风险或文件"></div><select id="severity" aria-label="按严重程度筛选"><option value="all">全部级别</option><option value="critical">严重</option><option value="high">高风险</option><option value="medium">中风险</option><option value="low">低风险</option></select></div><div class="filter-tabs" id="tabs" role="group" aria-label="按类别筛选"><button class="selected" data-category="all">全部</button><button data-category="documentation">文档</button><button data-category="dependencies">依赖</button><button data-category="portability">跨平台</button><button data-category="security">敏感信息</button></div><div id="findings"></div></div>
+          <aside class="report-aside"><section class="check-section"><div class="section-heading"><h2>接入检查清单</h2><img src="/icons/list-checks.svg" alt=""></div><div id="checks"></div></section><section class="advice-section"><div class="section-heading"><h2>接入建议</h2><img src="/icons/sparkles.svg" alt=""></div><div id="advice"></div><button id="ai" class="button secondary"><img src="/icons/sparkles.svg" alt="">生成 AI 建议</button><p id="ai-notice" class="small muted"></p><div id="ai-result" class="ai-result" hidden></div></section></aside>
+        </section>
+        <details class="methodology"><summary>评分依据与扫描边界</summary><div id="methodology"></div></details>
+        <footer class="report-footer"><span>静态检查结果需人工复核，不构成安全认证。</span><span id="report-time"></span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
